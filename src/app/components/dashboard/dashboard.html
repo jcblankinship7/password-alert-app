@@ -1,0 +1,40 @@
+<div class="dashboard-container" *ngIf="auth">
+  <h2>Security Dashboard</h2>
+
+  <div class="card alert-card" [ngClass]="auth?.meta?.suggestPasswordChange ? 'bg-warning' : 'bg-white shadow-sm'">
+    <div class="card-header">
+      <span *ngIf="auth?.meta?.suggestPasswordChange">⚠️ Security Action Required</span>
+      <span *ngIf="!auth?.meta?.suggestPasswordChange">✅ System Status</span>
+    </div>
+
+    <div class="card-body">
+      <div *ngIf="!auth?.meta?.suggestPasswordChange" class="safe-state">
+        <p class="mb-0">Your account is secure. No external data breaches have been detected for your email address.</p>
+      </div>
+
+      <div *ngIf="auth?.meta?.suggestPasswordChange">
+        <p class="instruction-text">
+          <strong>Heads up!</strong> Your email was found in external data breaches on these platforms:
+        </p>
+
+        <ul class="breach-list">
+          <li *ngFor="let breach of auth?.meta?.breachedAccounts">
+            <span class="breach-name">{{ breach.name }}</span>
+            <span class="breach-date">Detected: {{ breach.addedDate | date:'mediumDate' }}</span>
+          </li>
+        </ul>
+
+        <p class="security-note">
+          While your account here is safe, we recommend updating your password if you reuse it across other websites.
+        </p>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary-custom" (click)="goToChangePassword()">Change Password</button>
+          <button class="btn btn-outline-custom" (click)="dismissAlert()">Dismiss Alert</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-tasks-card [tasks]="auth?.tasks"></app-tasks-card>
+</div>

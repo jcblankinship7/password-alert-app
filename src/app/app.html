@@ -1,0 +1,18 @@
+<header class="app-header">
+  <div class="header-content">
+    <h1 class="brand" (click)="goToDashboard()" style="cursor: pointer">
+      AppCo <span>Security</span>
+    </h1>
+    
+    <div *ngIf="isLoggedIn" class="user-controls">
+      <span class="welcome-text">Hi, <strong>{{ userName }}</strong></span>
+      <button class="btn-logout" (click)="logout()">
+        <span class="icon">⏻</span> Log Out
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>

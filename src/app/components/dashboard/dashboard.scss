@@ -1,0 +1,76 @@
+@use "../../../styles.scss" as global;
+
+.dashboard-container {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  h2 {
+    font-weight: 800;
+    color: #2d3748;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+  }
+}
+
+/* The Alerts Card */
+.alert-card {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  overflow: hidden;
+
+  .card-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  /* Success State (White) */
+  &.bg-white {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+  }
+
+  /* Breach State (Yellow) */
+  &.bg-warning {
+    background-color: #fffaf0 !important; // Creamy soft yellow
+    border: 1px solid #feebc8;
+    color: #7b341e;
+
+    .card-header {
+      color: #9c4221;
+      border-bottom-color: rgba(156, 66, 33, 0.1);
+    }
+  }
+}
+
+.breach-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+
+  li {
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+
+    .breach-name { font-weight: 700; }
+    .breach-date { font-size: 0.85rem; opacity: 0.8; }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.5rem;
+}

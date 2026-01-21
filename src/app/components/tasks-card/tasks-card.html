@@ -1,0 +1,21 @@
+<div class="tasks-container">
+  <div class="tasks-header">
+    <strong>Upcoming Tasks</strong>
+    @if (safeTasks.length) {
+      <span class="badge">{{ safeTasks.length }}</span>
+    }
+  </div>
+
+  <div class="task-list">
+    @for (task of safeTasks; track $index) {
+      <div class="task-item">
+        <input title="Checkbox" type="checkbox" [id]="'task-' + $index">
+        <label [for]="'task-' + $index">{{ task }}</label>
+      </div>
+    } @empty {
+      <div class="no-tasks">
+        <p>No upcoming tasks. You're all caught up!</p>
+      </div>
+    }
+  </div>
+</div>
